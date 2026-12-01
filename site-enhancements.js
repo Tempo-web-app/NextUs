@@ -8,7 +8,7 @@
   };
 
   function renderHeroMeta(){
-    const lang=localStorage.getItem('nextus-lang')||'en';
+    const lang=localStorage.getItem('nextus-lang-v2')||'ja';
     document.querySelectorAll('.hero-meta div').forEach((el,i)=>{
       if(heroMeta[lang] && heroMeta[lang][i] !== undefined) el.innerHTML=heroMeta[lang][i];
     });
@@ -34,8 +34,8 @@
     const box=document.createElement('aside');
     box.id='nextus-terms-notice';
     box.setAttribute('role','dialog');
-    box.setAttribute('aria-label','Terms of Use notice');
-    box.innerHTML=`<div class="tn-copy"><strong>Terms of Use</strong>By continuing to use NextUs, you acknowledge our <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>, including the use of limited website analytics to improve the site.</div><div class="tn-actions"><button type="button" id="nextus-terms-view">View Terms</button><button type="button" class="primary" id="nextus-terms-accept">Continue</button></div>`;
+    box.setAttribute('aria-label','利用規約のお知らせ');
+    box.innerHTML=`<div class="tn-copy"><strong>利用規約について</strong>NextUsのご利用にあたり、<a href="terms.html">利用規約</a>および<a href="privacy.html">プライバシーポリシー</a>をご確認ください。サイト改善のため、限定的なアクセス解析を利用する場合があります。</div><div class="tn-actions"><button type="button" id="nextus-terms-view">利用規約を見る</button><button type="button" class="primary" id="nextus-terms-accept">確認しました</button></div>`;
     document.body.appendChild(box);
 
     document.getElementById('nextus-terms-accept').addEventListener('click',()=>{
